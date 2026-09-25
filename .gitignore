@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Raw competition dataset
+dataset/
+*.tsv
+
+# Processed data
+data_processed/
+*.parquet
+
+# ML models
+models/
+*.model
+*.bin
+*.joblib
+*.pkl
+
+# Generated outputs
+output/
+submissions/
+*.zip
+
+# Logs / temporary files
+*.log
+*.tmp
+*.temp
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+Desktop.ini
