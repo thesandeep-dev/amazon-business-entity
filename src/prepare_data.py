@@ -1,17 +1,19 @@
 from pathlib import Path
+import os
 
 import polars as pl
 
 
 ROOT = Path(__file__).resolve().parents[1]
+DATASET_DIR = Path(os.environ.get("DATASET_DIR", ROOT / "dataset"))
 
 INPUT_FILES = {
-    "train_source1": ROOT / "dataset" / "train" / "train_source1.tsv",
-    "train_source2": ROOT / "dataset" / "train" / "train_source2.tsv",
-    "train_source3": ROOT / "dataset" / "train" / "train_source3.tsv",
-    "test_source1": ROOT / "dataset" / "test" / "test_source1.tsv",
-    "test_source2": ROOT / "dataset" / "test" / "test_source2.tsv",
-    "test_source3": ROOT / "dataset" / "test" / "test_source3.tsv",
+    "train_source1": DATASET_DIR / "train" / "train_source1.tsv",
+    "train_source2": DATASET_DIR / "train" / "train_source2.tsv",
+    "train_source3": DATASET_DIR / "train" / "train_source3.tsv",
+    "test_source1": DATASET_DIR / "test" / "test_source1.tsv",
+    "test_source2": DATASET_DIR / "test" / "test_source2.tsv",
+    "test_source3": DATASET_DIR / "test" / "test_source3.tsv",
 }
 
 

@@ -9,7 +9,7 @@ VALID_PATH = ROOT / 'data_processed' / 'baseline_valid.parquet'
 
 con = duckdb.connect()
 con.execute("PRAGMA memory_limit='16GB'")
-con.execute("PRAGMA temp_directory='C:/AmazonML2026/duckdb_temp'")
+con.execute(f"PRAGMA temp_directory='{(ROOT / 'duckdb_tmp').as_posix()}'")
 train = con.execute(f"SELECT * FROM read_parquet('{TRAIN_PATH.as_posix()}') LIMIT 20000").fetchnumpy()
 valid = con.execute(f"SELECT * FROM read_parquet('{VALID_PATH.as_posix()}') LIMIT 20000").fetchnumpy()
 feature_columns = [c for c in train.keys() if c not in ('source1_entity_id', 'candidate_entity_id', 'candidate_source', 'label')]

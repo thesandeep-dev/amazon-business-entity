@@ -1,0 +1,24 @@
+{
+  "threshold": 0.25,
+  "validation_macro_f05": 0.5645125318655821,
+  "validation_split": "hash(source1_entity_id) % 100 = 0",
+  "feature_columns": [
+    "candidate_source_code",
+    "block_count",
+    "block_exact_name",
+    "block_exact_address",
+    "block_name_number",
+    "same_country",
+    "exact_name",
+    "name_prefix4",
+    "name_prefix6",
+    "same_first_token",
+    "exact_address",
+    "same_address_number",
+    "name_number",
+    "name_length_diff",
+    "address_length_diff",
+    "name_length_ratio_diff",
+    "address_length_ratio_diff"
+  ]
+}

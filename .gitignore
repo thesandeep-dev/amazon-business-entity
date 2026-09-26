@@ -41,3 +41,14 @@ submissions/
 # OS
 Thumbs.db
 Desktop.ini
+# Generated submission files
+submission/output/
+submission/code/business_entity_resolution/__pycache__/
+submission/*.zip
+XLabs_submission.zip
+
+# Trained model diagnostics (keep the production model)
+models/diagnostic_threshold_sweep.json
+
+# Local competition submission package
+submission/

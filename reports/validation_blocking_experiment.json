@@ -1,0 +1,67 @@
+{
+  "elapsed_seconds": 306.06065821647644,
+  "baseline_metrics": {
+    "candidate_recall_pct": 59.29244230895548,
+    "best_macro_f05": 0.5645125318655821,
+    "best_threshold": 0.25,
+    "candidate_pairs_count": 387045
+  },
+  "experimental_metrics": {
+    "candidate_recall_pct": 70.6309691149617,
+    "best_macro_f05": 0.5019304074124259,
+    "best_threshold": 0.5,
+    "candidate_pairs_count": 1112423,
+    "incremental_candidates": 725378,
+    "unique_recovered_gt_matches": 8631
+  },
+  "rule_counts": {
+    "rule_token2_name_candidates": 556074,
+    "rule_name_prefix4_candidates": 313347,
+    "overlap_candidates": 45011,
+    "rule_token2_name_gt_hits": 37118,
+    "rule_name_prefix4_gt_hits": 11512,
+    "overlap_gt_hits": 8592
+  },
+  "threshold_sweep": [
+    {
+      "threshold": 0.2,
+      "macro_f05": 0.35959580679921427,
+      "micro_precision": 0.11815447945195802,
+      "micro_recall": 0.6591216615651397,
+      "predicted_pairs": 424639,
+      "true_positives": 50173
+    },
+    {
+      "threshold": 0.25,
+      "macro_f05": 0.382373841883327,
+      "micro_precision": 0.1348306272150334,
+      "micro_recall": 0.6447235322709897,
+      "predicted_pairs": 363990,
+      "true_positives": 49077
+    },
+    {
+      "threshold": 0.3,
+      "macro_f05": 0.40512489133733,
+      "micro_precision": 0.15327673655720303,
+      "micro_recall": 0.6316259639258549,
+      "predicted_pairs": 313681,
+      "true_positives": 48080
+    },
+    {
+      "threshold": 0.35,
+      "macro_f05": 0.4325732489479353,
+      "micro_precision": 0.17603804769453907,
+      "micro_recall": 0.617057053901026,
+      "predicted_pairs": 266823,
+      "true_positives": 46971
+    },
+    {
+      "threshold": 0.5,
+      "macro_f05": 0.5019304074124259,
+      "micro_precision": 0.24408741144293236,
+      "micro_recall": 0.5779876775134326,
+      "predicted_pairs": 180251,
+      "true_positives": 43997
+    }
+  ]
+}

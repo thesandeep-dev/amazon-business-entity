@@ -1,0 +1,89 @@
+{
+  "elapsed_seconds": 62.8529486656189,
+  "baseline_best_macro_f05": 0.5645125318655821,
+  "baseline_best_threshold": 0.25,
+  "expanded_best_macro_f05": 0.53569987023056,
+  "expanded_best_threshold": 0.65,
+  "sweep_results": [
+    {
+      "threshold": 0.5,
+      "macro_f05": 0.5019304074124259,
+      "micro_precision": 0.24408741144293236,
+      "micro_recall": 0.5779876775134326,
+      "predicted_pairs": 180251,
+      "true_positives": 43997
+    },
+    {
+      "threshold": 0.55,
+      "macro_f05": 0.5223822672959055,
+      "micro_precision": 0.2612213259695274,
+      "micro_recall": 0.5666767383507836,
+      "predicted_pairs": 165132,
+      "true_positives": 43136
+    },
+    {
+      "threshold": 0.6,
+      "macro_f05": 0.5317621691695005,
+      "micro_precision": 0.2706126209120221,
+      "micro_recall": 0.5556942236702093,
+      "predicted_pairs": 156312,
+      "true_positives": 42300
+    },
+    {
+      "threshold": 0.65,
+      "macro_f05": 0.53569987023056,
+      "micro_precision": 0.2757858906760996,
+      "micro_recall": 0.5428331209521683,
+      "predicted_pairs": 149830,
+      "true_positives": 41321
+    },
+    {
+      "threshold": 0.7,
+      "macro_f05": 0.5294074899023482,
+      "micro_precision": 0.27403119936282994,
+      "micro_recall": 0.5243099801631613,
+      "predicted_pairs": 145644,
+      "true_positives": 39911
+    },
+    {
+      "threshold": 0.75,
+      "macro_f05": 0.5208475823243602,
+      "micro_precision": 0.2722907996850748,
+      "micro_recall": 0.5088608925263725,
+      "predicted_pairs": 142256,
+      "true_positives": 38735
+    },
+    {
+      "threshold": 0.8,
+      "macro_f05": 0.5164440534911147,
+      "micro_precision": 0.2719075410732662,
+      "micro_recall": 0.496367625228255,
+      "predicted_pairs": 138959,
+      "true_positives": 37784
+    },
+    {
+      "threshold": 0.85,
+      "macro_f05": 0.5072983586846898,
+      "micro_precision": 0.2703870613872541,
+      "micro_recall": 0.4792238672639613,
+      "predicted_pairs": 134914,
+      "true_positives": 36479
+    },
+    {
+      "threshold": 0.9,
+      "macro_f05": 0.5018195103499002,
+      "micro_precision": 0.2772105914222633,
+      "micro_recall": 0.46514102547260283,
+      "predicted_pairs": 127726,
+      "true_positives": 35407
+    },
+    {
+      "threshold": 0.95,
+      "macro_f05": 0.4889469153487073,
+      "micro_precision": 0.3026452841874126,
+      "micro_recall": 0.42369385583478936,
+      "predicted_pairs": 106567,
+      "true_positives": 32252
+    }
+  ]
+}

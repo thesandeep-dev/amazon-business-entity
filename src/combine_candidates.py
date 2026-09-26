@@ -1,4 +1,5 @@
 from pathlib import Path
+import os
 import duckdb
 
 
@@ -29,9 +30,7 @@ def main():
         exist_ok=True,
     )
 
-    temp_dir = Path(
-        "C:/AmazonML2026/duckdb_temp"
-    )
+    temp_dir = Path(os.environ.get("DUCKDB_TEMP_DIR", ROOT / "duckdb_tmp"))
     temp_dir.mkdir(
         parents=True,
         exist_ok=True,

@@ -1,5 +1,7 @@
 from pathlib import Path
 import gc
+import json
+import os
 
 import duckdb
 import numpy as np
@@ -7,9 +9,10 @@ import lightgbm as lgb
 
 
 ROOT = Path(__file__).resolve().parents[1]
+DATASET_DIR = Path(os.environ.get("DATASET_DIR", ROOT / "dataset"))
 
 CANDIDATES = ROOT / "data_processed" / "train_candidate_pairs.parquet"
-GROUND_TRUTH = ROOT / "dataset" / "train" / "train_ground_truth.tsv"
+GROUND_TRUTH = DATASET_DIR / "train" / "train_ground_truth.tsv"
 
 S1 = ROOT / "data_processed" / "train_source1.parquet"
 S2 = ROOT / "data_processed" / "train_source2.parquet"
@@ -21,6 +24,27 @@ MODEL_DIR = ROOT / "models"
 TRAIN_FILE = OUTPUT_DIR / "baseline_train.parquet"
 VALID_FILE = OUTPUT_DIR / "baseline_valid.parquet"
 MODEL_FILE = MODEL_DIR / "baseline_lgbm.txt"
+THRESHOLD_FILE = MODEL_DIR / "baseline_threshold.json"
+
+FEATURE_COLUMNS = [
+    "candidate_source_code",
+    "block_count",
+    "block_exact_name",
+    "block_exact_address",
+    "block_name_number",
+    "same_country",
+    "exact_name",
+    "name_prefix4",
+    "name_prefix6",
+    "same_first_token",
+    "exact_address",
+    "same_address_number",
+    "name_number",
+    "name_length_diff",
+    "address_length_diff",
+    "name_length_ratio_diff",
+    "address_length_ratio_diff",
+]
 
 
 def prepare_truth_lookup(con: duckdb.DuckDBPyConnection) -> None:
@@ -319,13 +343,15 @@ def main():
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     MODEL_DIR.mkdir(parents=True, exist_ok=True)
 
-    temp_dir = Path("C:/AmazonML2026/duckdb_temp")
+    temp_dir = Path(os.environ.get("DUCKDB_TEMP_DIR", ROOT / "duckdb_tmp"))
     temp_dir.mkdir(parents=True, exist_ok=True)
 
     con = duckdb.connect()
 
     con.execute("PRAGMA threads=2")
-    con.execute("PRAGMA memory_limit='16GB'")
+    con.execute(
+        f"PRAGMA memory_limit='{os.environ.get('DUCKDB_MEMORY_LIMIT', '16GB')}'"
+    )
     con.execute("PRAGMA preserve_insertion_order=false")
     con.execute(
         f"PRAGMA temp_directory='{temp_dir.as_posix()}'"
@@ -374,10 +400,19 @@ def main():
         "candidate_source",
     ]
 
-    feature_columns = [
-        c for c in train_table.keys()
-        if c not in id_columns + ["label"]
+    feature_columns = FEATURE_COLUMNS
+    missing_train_features = [
+        column for column in feature_columns if column not in train_table
     ]
+    missing_valid_features = [
+        column for column in feature_columns if column not in valid_table
+    ]
+    if missing_train_features or missing_valid_features:
+        raise RuntimeError(
+            "Feature schema mismatch. Missing training features: "
+            f"{missing_train_features}; missing validation features: "
+            f"{missing_valid_features}"
+        )
 
     print(f"Features: {len(feature_columns)}")
     print(feature_columns)
@@ -541,6 +576,21 @@ def main():
     print(
         f"Validation macro F0.5: {best_score:.6f}"
     )
+
+    THRESHOLD_FILE.write_text(
+        json.dumps(
+            {
+                "threshold": best_threshold,
+                "validation_macro_f05": best_score,
+                "validation_split": "hash(source1_entity_id) % 100 = 0",
+                "feature_columns": feature_columns,
+            },
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    print(f"Threshold metadata saved: {THRESHOLD_FILE}")
 
     train_table = None
     valid_table = None

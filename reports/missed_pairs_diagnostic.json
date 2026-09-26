@@ -1,0 +1,77 @@
+{
+  "elapsed_seconds": 53.20942997932434,
+  "validation_ground_truth_count": 76121,
+  "current_candidate_hits": 45134,
+  "current_blocking_recall": 59.292442295818496,
+  "missed_true_pairs_count": 30987,
+  "missed_breakdown_by_source": {
+    "S2": 14795,
+    "S3": 16192
+  },
+  "field_availability": {
+    "same_country": 30987,
+    "both_have_name": 26376,
+    "both_have_address": 28452,
+    "both_have_numeric_tokens": 23545,
+    "name_token_overlap_1plus": 21033,
+    "name_token_overlap_2plus": 19213,
+    "address_token_overlap_1plus": 28443,
+    "numeric_token_overlap_1plus": 19271,
+    "same_name_first_token": 12770,
+    "same_address_first_number": 12599
+  },
+  "rapid_fuzz_statistics": {
+    "mean_ratio": 66.09923243013976,
+    "mean_token_sort_ratio": 66.50562897683368,
+    "mean_token_set_ratio": 72.71761965458975,
+    "missed_pairs_token_set_ratio_ge_70": 21618,
+    "missed_pairs_token_set_ratio_ge_80": 20147
+  },
+  "proposed_recovery_rules_validation": [
+    {
+      "rule_name": "rule_name_prefix3_addr_num",
+      "description": "country + left(name,3) + address_first_number",
+      "val_candidates_added": 212454,
+      "missed_true_recovered": 2333,
+      "pct_missed_recovered": 7.528963758995708,
+      "total_true_hit": 37843,
+      "yield_pct": 1.098120063637305
+    },
+    {
+      "rule_name": "rule_name_prefix4",
+      "description": "country + left(name,4)",
+      "val_candidates_added": 113465,
+      "missed_true_recovered": 1943,
+      "pct_missed_recovered": 6.270371446090296,
+      "total_true_hit": 7682,
+      "yield_pct": 1.71242233287798
+    },
+    {
+      "rule_name": "rule_same_addr_num_name_prefix2",
+      "description": "country + address_first_number + left(name,2)",
+      "val_candidates_added": 332686,
+      "missed_true_recovered": 2358,
+      "pct_missed_recovered": 7.609642753412722,
+      "total_true_hit": 34038,
+      "yield_pct": 0.7087764438539643
+    },
+    {
+      "rule_name": "rule_exact_numeric_tokens_country",
+      "description": "country + numeric_tokens string + name_first_token (if numeric tokens exist)",
+      "val_candidates_added": 257378,
+      "missed_true_recovered": 2462,
+      "pct_missed_recovered": 7.945267370187498,
+      "total_true_hit": 26582,
+      "yield_pct": 0.95656971458322
+    },
+    {
+      "rule_name": "rule_token2_name_prefix2",
+      "description": "country + name_first_token + second token of name (if exists)",
+      "val_candidates_added": 401833,
+      "missed_true_recovered": 7053,
+      "pct_missed_recovered": 22.761157904927874,
+      "total_true_hit": 34959,
+      "yield_pct": 1.7552067649993903
+    }
+  ]
+}

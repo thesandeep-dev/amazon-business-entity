@@ -1,4 +1,5 @@
 ﻿from pathlib import Path
+import os
 import duckdb
 
 
@@ -14,7 +15,7 @@ CAPS = [10, 25, 50, 100]
 
 
 def main():
-    temp_dir = Path("C:/AmazonML2026/duckdb_temp")
+    temp_dir = Path(os.environ.get("DUCKDB_TEMP_DIR", ROOT / "duckdb_tmp"))
     temp_dir.mkdir(parents=True, exist_ok=True)
 
     con = duckdb.connect()
