@@ -188,6 +188,7 @@ def build_block(con, split, candidate_source, block_name, key_expr, condition, e
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--split", choices=["train", "test"], required=True)
+    parser.add_argument("--reuse-evidence", action="store_true", help="Reuse existing evidence parquet files instead of regenerating them.")
     args = parser.parse_args()
 
     s1_path, s2_path, s3_path = get_paths(args.split)
@@ -195,9 +196,10 @@ def main():
     evidence_dir = ROOT / "data_processed" / "blocking_evidence"
     evidence_dir.mkdir(parents=True, exist_ok=True)
 
-    # Remove old v2 evidence files for this split only
-    for file in evidence_dir.glob(f"{args.split}_*_v2.parquet"):
-        file.unlink()
+    if not args.reuse_evidence:
+        # Remove old v2 evidence files for this split only
+        for file in evidence_dir.glob(f"{args.split}_*_v2.parquet"):
+            file.unlink()
 
     output_path = ROOT / "data_processed" / f"{args.split}_candidate_pairs_v2.parquet"
     if output_path.exists():
@@ -208,7 +210,7 @@ def main():
 
     con = duckdb.connect()
     con.execute("PRAGMA threads=4")
-    con.execute("PRAGMA memory_limit='12GB'")
+    con.execute("PRAGMA memory_limit='10GB'")
     con.execute("PRAGMA preserve_insertion_order=false")
     con.execute(f"PRAGMA temp_directory='{temp_dir.as_posix()}'")
     con.execute("PRAGMA max_temp_directory_size='50GB'")
@@ -217,16 +219,19 @@ def main():
     print(f"BLOCKING V2 — {args.split.upper()} — {len(ALL_BLOCKS)} rules")
     print("=" * 90)
 
-    for target_path, source_name in [(s2_path, "S2"), (s3_path, "S3")]:
-        print(f"\nGenerating candidates: S1 vs {source_name}")
-        prepare_views(con, s1_path, target_path)
+    if not args.reuse_evidence:
+        for target_path, source_name in [(s2_path, "S2"), (s3_path, "S3")]:
+            print(f"\nGenerating candidates: S1 vs {source_name}")
+            prepare_views(con, s1_path, target_path)
 
-        for block_name, key_expr, condition in ALL_BLOCKS:
-            build_block(
-                con, args.split, source_name, block_name, key_expr, condition, evidence_dir
-            )
+            for block_name, key_expr, condition in ALL_BLOCKS:
+                build_block(
+                    con, args.split, source_name, block_name, key_expr, condition, evidence_dir
+                )
+    else:
+        print("\nReusing existing evidence files from data_processed/blocking_evidence/...")
 
-    print("\nCombining evidence...")
+    print("\nCombining evidence (fast vectorized query)...")
 
     evidence_glob = evidence_dir / f"{args.split}_*_v2.parquet"
 
@@ -237,8 +242,8 @@ def main():
                 source1_entity_id,
                 candidate_entity_id,
                 candidate_source,
-                COUNT(DISTINCT block_type) AS block_count,
-                STRING_AGG(DISTINCT block_type, '|') AS block_types
+                COUNT(block_type) AS block_count,
+                STRING_AGG(block_type, '|') AS block_types
 
             FROM read_parquet('{evidence_glob.as_posix()}')
 

@@ -197,7 +197,7 @@ def make_feature_query_v2(split: str, candidates_path: Path) -> str:
                 AS DOUBLE
             ) / CAST(
                 GREATEST(
-                    COALESCE(array_length(list_union(s.name_tokens, x.name_tokens)), 1), 1
+                    COALESCE(array_length(list_distinct(list_concat(s.name_tokens, x.name_tokens))), 1), 1
                 ) AS DOUBLE
             ) AS name_token_jaccard,
 

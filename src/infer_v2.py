@@ -95,7 +95,7 @@ def sql_feature_query_v2(candidates: Path, source1: Path, source2: Path, source3
                 / greatest(length(s.normalized_address), length(x.normalized_address), 1) AS address_length_ratio_diff,
             COALESCE(array_length(list_intersect(s.name_tokens, x.name_tokens)), 0) AS name_token_overlap_count,
             CAST(COALESCE(array_length(list_intersect(s.name_tokens, x.name_tokens)), 0) AS DOUBLE)
-                / CAST(GREATEST(COALESCE(array_length(list_union(s.name_tokens, x.name_tokens)), 1), 1) AS DOUBLE) AS name_token_jaccard,
+                / CAST(GREATEST(COALESCE(array_length(list_distinct(list_concat(s.name_tokens, x.name_tokens))), 1), 1) AS DOUBLE) AS name_token_jaccard,
             CASE WHEN array_length(s.name_tokens) >= 2 AND array_length(x.name_tokens) >= 2
                       AND s.name_tokens[2] IS NOT NULL AND s.name_tokens[2] = x.name_tokens[2]
                  THEN 1 ELSE 0 END AS same_second_token,
@@ -162,7 +162,7 @@ def main():
     temp_dir = Path(os.environ.get("DUCKDB_TEMP_DIR", ROOT / "duckdb_tmp"))
     temp_dir.mkdir(parents=True, exist_ok=True)
     con = duckdb.connect()
-    con.execute("PRAGMA threads=2")
+    con.execute("PRAGMA threads=4")
     con.execute(f"PRAGMA memory_limit='{os.environ.get('DUCKDB_MEMORY_LIMIT', '8GB')}'")
     con.execute("PRAGMA preserve_insertion_order=false")
     con.execute(f"PRAGMA temp_directory='{temp_dir.as_posix()}'")
